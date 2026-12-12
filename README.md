@@ -14,6 +14,14 @@ lan-browser-bridge 的中转仓：远程机器从这里拉工具脚本，避免�
 - `zh_cn.py` —— Jupyter 汉化
 - `assets/models-manifest.json` —— 模型直链与已验配方
 
+## 一键重建（新容器，约 10-12 分钟）
+
+```bash
+cd /workload && git clone https://github.com/anzhuo114514/stu.git stu && bash stu/bootstrap.sh
+```
+
+装完：ComfyUI 0.48 在 8189，模型 21G（prefect / noobai / soyo LoRA / sdxl_vae / 4x 放大），出图在 `/workload/inference/outputs`。
+
 ## 远端用法
 ```bash
 cd /workload && git clone https://github.com/anzhuo114514/stu.git _
