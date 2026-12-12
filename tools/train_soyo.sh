@@ -35,12 +35,11 @@ accelerate launch --num_cpu_threads_per_process 8 --mixed_precision bf16 \
   --train_batch_size=2 \
   --max_train_steps="$STEPS" \
   --save_every_n_steps=400 \
-  --optimizer_type=AdamW8bit \
+  --save_model_as=safetensors \
+  --optimizer_type=AdamW \
   --mixed_precision=bf16 \
   --save_precision=bf16 \
   --cache_latents \
-  --cache_latents_to_disk \
-  --gradient_checkpointing \
   --caption_extension=.txt \
   --shuffle_caption \
   --keep_tokens=2 \
