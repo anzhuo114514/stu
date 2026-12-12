@@ -70,6 +70,8 @@ function meta(file) {
   for (const it of items) {
     if (!it.url) { rows.push({ ...it, err: 'no url' }); continue; }
     const name = 'px_' + it.id + path.extname(it.url);
+    const lp = path.join('C:/Users/minec/Desktop/lan-browser-bridge/shots', name);
+    if (fs.existsSync(lp) && fs.statSync(lp).size > 200000) { rows.push({ id: it.id, title: it.title, skip: true }); continue; }
     let d;
     try { d = await dl(it.url, name); } catch (e) { rows.push({ ...it, err: e.message }); continue; }
     let m = null;
