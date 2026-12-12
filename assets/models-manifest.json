@@ -1,0 +1,97 @@
+{
+  "note": "AMD notebooks 容器无持久化，机器回收即全丢。恢复 = node restore.js。checkpoint 只存直链（HF 快，30 秒/个），LoRA 与参考图另存本地 assets/。",
+  "checkpoint_priority": [
+    "prefect-illustrious-v1",
+    "wai-illustrious-v17",
+    "pony-v6-xl",
+    "noobai-xl-v1.1",
+    "animagine-xl-4.0"
+  ],
+  "checkpoints": {
+    "prefect-illustrious-v1.safetensors": {
+      "url": "https://huggingface.co/goofyai/Prefect_illustrious/resolve/main/prefect_illustrious_xl_v1.fp16.safetensors",
+      "gb": 6.94,
+      "note": "Nuclear1811 系素世 LoRA 的官方训练底模，同人本圈正解"
+    },
+    "wai-illustrious-v17.safetensors": {
+      "url": "https://huggingface.co/IbarakiDouji/WAI-NSFW-illustrious-SDXL/resolve/main/waiIllustriousSDXL_v170.safetensors",
+      "gb": 6.94,
+      "note": "画质最强，explicit tag 解禁，内置 VAE"
+    },
+    "pony-v6-xl.safetensors": {
+      "url": "https://huggingface.co/AstraliteHeart/pony-diffusion-v6/resolve/main/v6.safetensors",
+      "gb": 6.94,
+      "note": "Pony V6 XL，配 pony 系素世 LoRA 用"
+    },
+    "noobai-xl-v1.1.safetensors": {
+      "url": "https://huggingface.co/Laxhar/noobai-XL-1.1/resolve/main/NoobAI-XL-v1.1.safetensors",
+      "gb": 7.11,
+      "note": "danbooru 全量，eps 版"
+    },
+    "animagine-xl-4.0.safetensors": {
+      "url": "https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0.safetensors",
+      "gb": 6.94,
+      "note": "SFW 高质量，NSFW 被阉割"
+    }
+  },
+  "loras": {
+    "soyo_illu_duongve.safetensors": {
+      "url": "https://huggingface.co/duongve/Loras_Diffusion_model/resolve/main/Illustrious_XL/illu_Nagasaki_Soyo-64.safetensors",
+      "mb": 114.5,
+      "local_copy": "assets/soyo_illu_duongve.safetensors",
+      "note": "素世角色 LoRA（Illustrious），触发词 nagasaki soyo, blue eyes, brown hair, long hair, parted bangs，权重 0.8，clip skip 2"
+    },
+    "ojisan_v3exp.safetensors": {
+      "url": "https://huggingface.co/shirakanba/lora2/resolve/main/Illustrious/oji3.safetensors",
+      "mb": 891,
+      "local_copy": "assets/ojisan_v3exp.safetensors",
+      "note": "AIイラストおじさん (katohh) V3-Exp 湿润光泽画风，强度 0.3-1.2，与 WAI/NoobAI/Prefect 兼容；原版 civitai.com/api/download/models/2575595 需 token"
+    },
+    "soyo_soyorin_aw_pony.safetensors": {
+      "url": "https://huggingface.co/irokoy/soyorin/resolve/main/SoyorinAW-pony.safetensors",
+      "mb": 185.7,
+      "note": "素世 Pony LoRA（NSFW 训练），配 Pony V6"
+    },
+    "soyo_prefect_pony.safetensors": {
+      "url": "https://huggingface.co/LarryAIDraw/nagasakisoyo2v3_prefectPonyXL/resolve/main/nagasakisoyo2v3_prefectPonyXL.safetensors",
+      "mb": 50.3,
+      "note": "素世 Pony LoRA（Prefect Pony 训练）"
+    }
+  },
+  "reference_images": {
+    "ref_p1.png": {
+      "remote_path": "/workload/ComfyUI/input/ref_p1.png",
+      "local_copy": "C:/Users/minec/Desktop/152563857_ref/152563857_1.png",
+      "note": "img2img 底图：本子 152563857 第 1 页，雨夜侧后位"
+    }
+  },
+  "proven_recipe": {
+    "pipeline": "Prefect v1 + soyo LoRA 0.8 (clip skip 2) + ojisan 0.55 → 832x1216 32步 euler_a cfg5 → latent 1.4x → denoise 0.35",
+    "img2img_variant": "参考页 LoadImage → VAEEncode → denoise 0.45 → hires 1.4x denoise 0.35",
+    "note": "纯文生图画风偏厚涂，img2img 才是贴合本子画风的主路径"
+  },
+  "env_note": {
+    "jupyter_base": "/jupyter-user-261212125611-1f03bfb5/",
+    "kernel_id": "2f76edb0-0808-4f1e-97cf-c0609a2e2f4b",
+    "comfy_root": "/workspace/ComfyUI  (0.48.0, 自装；镜像无 /workload)",
+    "output_dir": "/workspace/inference/outputs",
+    "restore_cmd": "node tools/nb-run.js <tabId> tools/restore2.py 900 120000",
+    "pip_caveat": "requirements.txt 过滤 torch 时只能用 ^(torch|torchvision|torchaudio)[=<> ] ，torchsde/ torchdiffeq 会被误杀"
+  },
+  "perf_bench": {
+    "machine": "MI300X VF / ROCm 7.2.3 / torch 2.11.0+gitd0c8b1f / ComfyUI 0.48.0",
+    "workflow": "832x1216 → 30 steps → latent 1.4x → 16 steps，Prefect v1 + 2 LoRA",
+    "default_params_secs": [
+      16.28,
+      5.03,
+      4.97
+    ],
+    "default_avg": "5.0 s/张（1248x1704，seed 变化后稳态）",
+    "optimized_params_secs": [
+      300.79,
+      140.76
+    ],
+    "verdict": "社区流传的 MI300X 加速组合（TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL + PYTORCH_TUNABLEOP_ENABLED + --highvram + --disable-xformers）在这台上是 30-60 倍负优化，不要用",
+    "startup": "python main.py --listen --port 8188 --output-directory /workspace/inference/outputs   # 什么都不加"
+  }
+}
