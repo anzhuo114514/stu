@@ -17,7 +17,7 @@ lan-project\
 
 ## 浜屻€丟itHub 鍑嵁锛堟帴鎵嬪繀璇伙級
 
-- 浠撳簱锛歚https://github.com/anzhuo114514/stu`锛坢ain 鍒嗘敮锛屾渶鏂?commit `db33c54`锛?- PAT锛歚<PAT 已移除，见本地 HANDOVER.md>` 鈥斺€?宀氫笓鐢紝clone/push/Release 閮界敤瀹?- 娉ㄦ剰锛?*push 鏃跺鏋滀唬鐞嗕笉濂界敤锛岃蛋 `git -c http.proxy=socks5://127.0.0.1:10808 push origin HEAD`**
+- 浠撳簱锛歚https://github.com/anzhuo114514/stu`锛坢ain 鍒嗘敮锛屾渶鏂?commit `db33c54`锛?- PAT锛歚<PAT 已移除>` 鈥斺€?宀氫笓鐢紝clone/push/Release 閮界敤瀹?- 娉ㄦ剰锛?*push 鏃跺鏋滀唬鐞嗕笉濂界敤锛岃蛋 `git -c http.proxy=socks5://127.0.0.1:10808 push origin HEAD`**
 - 鑴氭湰閲屼笉瑕佸啓鏄庢枃 token锛圙itHub Push Protection 浼氭嫤锛夛紝鐢ㄧ幆澧冨彉閲?`GH_TOK`
 - Release `soyo-lora-v1`锛氬凡瀛?`soyo_kohaku_v1-step00001600.safetensors` 鍜?`-1200`锛堝悇 456M锛?  鈥斺€?璁粌鍑虹殑绱犱笘 LoRA 鎴愬搧锛屼簯绔敮涓€鍓湰
 
@@ -99,4 +99,3 @@ LoRA 寮哄害锛?.65 / 0.65锛坢odel / clip锛夆€斺€?1.0 浼氳繃鎷熷
 - `blue drooping eyes` 鈫?`tareme`锛圖anbooru 姝ｇ粺鍨傜溂鏍囩锛?9890 甯栵紱鏃у啓娉曟ā鍨嬩笉璁わ級
 - 鏍℃湇璇?*蹇呴』鍔犳潈鍒?1.5**锛屼笉鐒?LoRA 瀛﹀埌鐨勭背鑹插紑琛細鐩栬繃 `grey blazer`
 - 璐熼潰璇嶉噷**鍒姞** `(beige cardigan:1.3)` 閭ｄ覆锛孉/B 瀹炴祴闆舵晥鏋滐紝鐧藉崰 token
-
