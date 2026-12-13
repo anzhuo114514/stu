@@ -1,0 +1,15 @@
+=== Source === NovelAI Diffusion V5 657484A5
+  steps: 28
+  scale: 4.0
+  seed: 406093825
+  width: 1216
+  height: 832
+  noise_schedule: karras
+  sampler: k_euler_ancestral
+  uc: lowres, artistic error, film grain, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, chromatic aberration, dithering, halftone, screentone, multiple views, logo, too many watermarks, negative space, blank page, lowres, bad_anatomy, bad_hands, missing_fingers, extra_digit, worst_quality, low_quality, jpeg_artifacts, signature, watermark, username, text, error, multiple_girls, 2girls, extra_person, cropped, out_of_frame, deformed_feet
+
+=== PROMPT ===
+[<artist> 0.6::artist:min_(120716) ::, 0.2::artist:kaiaik_(zheliakaina)::, 0.4::artist:rolua::, 0.8::artist:nueegochi::, 0.9::artist:yoneyama_mai::, 0.7::artist:sixii:: </artist>, <style> year 2025, 3::clean lineart::, stunning composition, -2::limited palette::, -1::simple background::, -3::highly finished, text::, -5::smooth lines, messy background::, 2::handwritten::, 2::messy draft::, 2::messy lines::, 8::best quality, absurdres, very aesthetic, detailed, masterpiece::, sharp lineart, detailed sketch style, retro art style, vintage effect, film grain, noise, chromatic aberration, flat shading, graphic design style, muted colors, desaturated, vintage color palette, very aesthetic, masterpiece, no text </style>, solo, 0.7::close-up::, artist:chen_bin, year_2025, nagasaki_soyo, transparent background, very aesthetic, masterpiece, no text
+
+=== UC ===
+lowres, artistic error, film grain, scan artifacts, worst quality, bad quality, jpeg artifacts, very displeasing, chromatic aberration, dithering, halftone, screentone, multiple views, logo, too many watermarks, negative space, blank page, lowres, bad_anatomy, bad_hands, missing_fingers, extra_digit, worst_quality, low_quality, jpeg_artifacts, signature, watermark, username, text, error, multiple_girls, 2girls, extra_person, cropped, out_of_frame, deformed_feet

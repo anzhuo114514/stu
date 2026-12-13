@@ -56,10 +56,31 @@ https://huggingface.co/stabilityai/sdxl-vae/resolve/main/sdxl_vae.safetensors
 5. **prefect 不挂 LoRA 也能出素世脸**——LoRA 是稳定器，不是必需品。
 6. 容器 1 小时寿命，`pod_setup.py` 一键装环境。大文件让容器自己 `curl`，别走 kernel 上传。
 
+## 挖到的新东西（下一步最该试）
+
+`assets/nai-v5-recipe-found.md` —— 从 pixiv 作品 151527196 的 PNG 元数据里挖到
+**NovelAI V5 的完整配方**，含 6 个 Danbooru 画师标签的加权串。
+
+要点：
+- NAI V5，`k_euler_ancestral` / karras / **scale 4.0** / 28 步（scale 比 SDXL 低很多）
+- 画师串是 `artist:yoneyama_mai` 这类 **Danbooru 画师标签**，不是 NAI 私有标签
+  → **理论上能直接搬到 Illustrious 上用**
+- 风格块用大量负权重：`-2::limited palette::`、`-5::smooth lines, messy background::`
+- 文档里有改写后的 SDXL 版提示词（未验证）
+
+**命中率提醒**：同一批 5 张只有 1 张留了元数据（1/5）。想批量捡漏得筛大量作品，
+且必须挑原图仍是 `.png` 的，`.jpg` 结尾的基本没戏。
+exhentai 那边已确认全被剥，不用再花时间。
+
+工具：`tools/px_harvest.js <tabId> "id1,id2"` 一条命令搞定抓取+下载+解析。
+技巧：pixiv 作品页 curl 会被 Cloudflare 拦，但 `i.pximg.net` 直链能 curl，
+必须带 `Referer: https://www.pixiv.net/` 并走 socks5 代理。
+
 ## 已知未完成
 
 - 8 场景正式批次（`tools/gen_final.py` 里已写好：校服/咖啡/泳装/冬装/卧室/侧脸/夜景/浴衣）
 - Anima 底模验证（5.25G，HF 免费，原生认识素世，可能画质再上一档）
+- **NAI V5 画师串在 Illustrious 上的效果**（最有希望提升画质的一条）
 - 构图质量还没到位（用户反馈"不好看"，问题在构图编排不是参数）
 
 ## 上下文纪律（重要）
